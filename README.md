@@ -57,3 +57,5 @@ python3 -m http.server 8090
 
 
 快速启动：`./scripts/run-demo.sh 8090`
+
+- UI 一致性：统一分区标题样式与交互控件视觉层级
