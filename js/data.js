@@ -25,6 +25,27 @@ window.MTM_SEED = {
     { decade: "2020s", title: "算法与回潮", context: "短视频传播与复古审美并存，代际叙事融合。", social: "平台算法主导注意力，怀旧成为跨代沟通工具。", media: "短视频、社区平台、流媒体", representatives: ["间谍过家家", "葬送的芙莉莲"], keywords: ["回潮", "碎片化", "共情"] }
   ],
 
+  deepDives: [
+    {
+      id: "anime-90s",
+      title: "1990s 动漫黄金十年：叙事成熟与青年身份认同",
+      decade: "1990s",
+      context: "经济与媒体扩张期，电视与漫画出版进入高密度竞争。",
+      representatives: ["灌篮高手", "EVA", "星际牛仔"],
+      impactChain: ["角色成长叙事", "音乐与美术风格成熟", "全球传播基础形成"],
+      takeaways: ["青年文化与作品共振", "叙事复杂度抬升", "IP 生命周期拉长"]
+    },
+    {
+      id: "anime-00s",
+      title: "2000s：网络社区驱动的二次传播",
+      decade: "2000s",
+      context: "论坛/字幕组/早期视频平台共同加速作品扩散。",
+      representatives: ["火影忍者", "钢之炼金术师", "死亡笔记"],
+      impactChain: ["连载讨论社区化", "同人创作扩散", "跨平台传播"],
+      takeaways: ["社区塑造口碑", "剧情讨论成为传播核心", "粉丝共创常态化"]
+    }
+  ],
+
   wall: [
     { author: 'GoldenFrame', text: '最怀念的是周五放学冲回家看动画的那一小时。', at: Date.now() - 86400000 },
     { author: 'RetroZap', text: '我妈现在也会和我一起看老动画，她说终于看懂我小时候在激动什么。', at: Date.now() - 3600000 }

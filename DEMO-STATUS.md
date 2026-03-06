@@ -24,3 +24,8 @@ python3 -m http.server 8090
 
 
 快速启动：`./scripts/run-demo.sh 8090`
+
+
+## v3 in progress
+- Longform research template enabled on decade page
+- Deep-dive schema (`deepDives`) added for future research ingestion

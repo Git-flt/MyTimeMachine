@@ -19,6 +19,8 @@
     </select>
     <p>用于承接你后续深挖的动漫历史、社会背景、代表作品与时代情绪。</p>
     <div id="decadeDocs" class="grid stories"></div>
+    <h2>研究专题（Longform 模板）</h2>
+    <div id="deepDiveList" class="grid stories"></div>
     <p><a href="../index.html">← 返回首页</a></p>
   </main>
   <script src="../js/data.js"></script>
@@ -43,10 +45,36 @@
     filter.addEventListener("change", () => {
       const k = filter.value;
       if (!k) return render(docs);
+
+    const deepBox = document.getElementById("deepDiveList");
+    const deepDives = window.MTM_SEED.deepDives || [];
+    deepBox.innerHTML = deepDives.map(d => `
+      <article class="card">
+        <h3>${d.title}</h3>
+        <p><strong>年代：</strong>${d.decade}</p>
+        <p><strong>社会背景：</strong>${d.context}</p>
+        <p><strong>代表作品：</strong>${d.representatives.join("、")}</p>
+        <p><strong>影响链路：</strong>${d.impactChain.join(" → ")}</p>
+        <p><strong>结论要点：</strong>${d.takeaways.join("；")}</p>
+      </article>
+    `).join("");
       render(docs.filter(d => (d.keywords || []).includes(k)));
     });
 
     render(docs);
+
+    const deepBox = document.getElementById("deepDiveList");
+    const deepDives = window.MTM_SEED.deepDives || [];
+    deepBox.innerHTML = deepDives.map(d => `
+      <article class="card">
+        <h3>${d.title}</h3>
+        <p><strong>年代：</strong>${d.decade}</p>
+        <p><strong>社会背景：</strong>${d.context}</p>
+        <p><strong>代表作品：</strong>${d.representatives.join("、")}</p>
+        <p><strong>影响链路：</strong>${d.impactChain.join(" → ")}</p>
+        <p><strong>结论要点：</strong>${d.takeaways.join("；")}</p>
+      </article>
+    `).join("");
   </script>
 </body>
 </html>
