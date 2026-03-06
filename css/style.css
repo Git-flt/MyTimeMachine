@@ -93,3 +93,7 @@ button { background: var(--accent); color: #fff; border: 0; cursor: pointer; fon
   background: radial-gradient(circle at 20% 20%, #ffe9b5, #f4c877 70%);
 }
 .gallery-item figcaption { margin-top:8px; font-size:.9rem; color:var(--muted); }
+
+.quick-links { display:flex; gap:8px; flex-wrap:wrap; margin: 6px 0 10px; }
+.quick-links a { padding:4px 8px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--accent-2); background:#fff; font-size:.85rem; }
+select { margin: 10px 0 14px; }

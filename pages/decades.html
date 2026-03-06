@@ -9,6 +9,14 @@
 <body>
   <main class="wrap panel" style="margin-top:20px;">
     <h1>十年专题档案（草案）</h1>
+    <label for="topicFilter"><strong>按关键词筛选：</strong></label>
+    <select id="topicFilter">
+      <option value="">全部</option>
+      <option value="热血">热血</option>
+      <option value="成长">成长</option>
+      <option value="全球化">全球化</option>
+      <option value="回潮">回潮</option>
+    </select>
     <p>用于承接你后续深挖的动漫历史、社会背景、代表作品与时代情绪。</p>
     <div id="decadeDocs" class="grid stories"></div>
     <p><a href="../index.html">← 返回首页</a></p>
@@ -17,7 +25,10 @@
   <script>
     const box = document.getElementById('decadeDocs');
     const docs = window.MTM_SEED.decadeDocs || [];
-    box.innerHTML = docs.map(d => `
+    const filter = document.getElementById("topicFilter");
+
+    function render(list){
+      box.innerHTML = list.map(d => `
       <article class="card">
         <h3>${d.decade} · ${d.title}</h3>
         <p><strong>时代背景：</strong>${d.context}</p>
@@ -27,6 +38,15 @@
         <p><strong>关键词：</strong>${d.keywords.join(' / ')}</p>
       </article>
     `).join('');
+    }
+
+    filter.addEventListener("change", () => {
+      const k = filter.value;
+      if (!k) return render(docs);
+      render(docs.filter(d => (d.keywords || []).includes(k)));
+    });
+
+    render(docs);
   </script>
 </body>
 </html>
