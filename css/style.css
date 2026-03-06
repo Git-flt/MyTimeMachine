@@ -77,3 +77,9 @@ button { background: var(--accent); color: #fff; border: 0; cursor: pointer; fon
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+
+.decade-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.decade-btn { background:#fff; color:var(--accent-2); border:1px solid var(--line); }
+.decade-btn.active { background: var(--accent-2); color:#fff; }
+.decade-panel h4 { margin: 4px 0 6px; }

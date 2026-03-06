@@ -49,6 +49,19 @@
       </div>
     </section>
 
+
+    <section id="decades" class="wrap panel" aria-label="十年专题">
+      <h3>Decade Capsules（十年发展阶段）</h3>
+      <div class="decade-nav" role="tablist" aria-label="年代切换">
+        <button class="decade-btn active" data-decade="80s">1980s</button>
+        <button class="decade-btn" data-decade="90s">1990s</button>
+        <button class="decade-btn" data-decade="00s">2000s</button>
+        <button class="decade-btn" data-decade="10s">2010s</button>
+        <button class="decade-btn" data-decade="20s">2020s</button>
+      </div>
+      <article id="decadePanel" class="card decade-panel" aria-live="polite"></article>
+    </section>
+
     <section id="timeline" class="wrap panel" aria-label="回忆时间轴">
       <h3>Memory Timeline（样板）</h3>
       <div id="timelineList" class="grid timeline"></div>
@@ -83,12 +96,12 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>MyTimeMachine Demo v1 · Nostalgia for everyone.</p>
-      <p class="links">
-        <a href="#">分享到 X</a>
-        <a href="#">分享到 Reddit</a>
-        <a href="#">分享到微信</a>
-        <a href="#">分享到头条</a>
-        <a href="#">LinkedIn</a>
+      <p class="links" id="shareLinks">
+        <a id="shareX" href="#" target="_blank" rel="noopener noreferrer">分享到 X</a>
+        <a id="shareReddit" href="#" target="_blank" rel="noopener noreferrer">分享到 Reddit</a>
+        <a id="shareWeChat" href="#" target="_blank" rel="noopener noreferrer">分享到微信</a>
+        <a id="shareToutiao" href="https://www.toutiao.com/" target="_blank" rel="noopener noreferrer">分享到头条</a>
+        <a id="shareLinkedIn" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="/feed.xml">RSS 订阅</a>
       </p>
     </div>

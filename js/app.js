@@ -120,4 +120,36 @@ document.addEventListener('DOMContentLoaded', () => {
   renderStories();
   bindWall();
   bindChat();
+  bindDecades();
+  bindShareLinks();
 });
+
+
+function bindDecades() {
+  const panel = document.getElementById('decadePanel');
+  const buttons = Array.from(document.querySelectorAll('.decade-btn'));
+  if (!panel || buttons.length === 0) return;
+
+  const render = key => {
+    const item = window.MTM_SEED.decades[key];
+    if (!item) return;
+    panel.innerHTML = `<h4>${item.title}</h4><p>${item.text}</p>`;
+    buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.decade === key));
+  };
+
+  buttons.forEach(btn => btn.addEventListener('click', () => render(btn.dataset.decade)));
+  render('90s');
+}
+
+function bindShareLinks() {
+  const url = encodeURIComponent(window.location.href);
+  const title = encodeURIComponent('MyTimeMachine · 文化怀旧实验场');
+  const x = document.getElementById('shareX');
+  const reddit = document.getElementById('shareReddit');
+  const wx = document.getElementById('shareWeChat');
+  const linkedin = document.getElementById('shareLinkedIn');
+  if (x) x.href = `https://x.com/intent/tweet?url=${url}&text=${title}`;
+  if (reddit) reddit.href = `https://www.reddit.com/submit?url=${url}&title=${title}`;
+  if (wx) wx.href = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
+  if (linkedin) linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+}
