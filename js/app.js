@@ -129,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindChat();
   bindDecades();
   bindShareLinks();
+  bindTheme();
 });
 
 
@@ -174,4 +175,22 @@ function canPost(key) {
 
 function safeText(input) {
   return input.replace(/[<>]/g, '').trim();
+}
+
+
+function bindTheme() {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const KEY = 'mtm_theme';
+  const apply = mode => {
+    document.body.classList.toggle('dark', mode === 'dark');
+    btn.textContent = mode === 'dark' ? '切换日间' : '切换夜间';
+  };
+  const saved = localStorage.getItem(KEY) || 'light';
+  apply(saved);
+  btn.addEventListener('click', () => {
+    const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem(KEY, next);
+    apply(next);
+  });
 }

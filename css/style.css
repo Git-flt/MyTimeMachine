@@ -97,3 +97,8 @@ button { background: var(--accent); color: #fff; border: 0; cursor: pointer; fon
 .quick-links { display:flex; gap:8px; flex-wrap:wrap; margin: 6px 0 10px; }
 .quick-links a { padding:4px 8px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--accent-2); background:#fff; font-size:.85rem; }
 select { margin: 10px 0 14px; }
+
+.toolbar { display:flex; justify-content:flex-end; margin-bottom:8px; }
+#themeToggle { background: var(--accent-2); }
+body.dark { --paper:#1f2330; --ink:#eef2ff; --muted:#b7bfd9; --line:#3a4159; --accent:#ff875e; --accent-2:#88b6ff; background: repeating-linear-gradient(0deg, #191d28, #191d28 24px, #171b24 24px, #171b24 25px); }
+body.dark .wall-item, body.dark .chat-item, body.dark .gallery-item, body.dark article, body.dark .card { background:#262b3b; }

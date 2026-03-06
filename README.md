@@ -52,3 +52,5 @@ python3 -m http.server 8090
 ## 十年专题数据结构（v2）
 
 `decadeDocs` 已支持字段：`decade/title/context/social/media/representatives/keywords`，方便后续补全你的深度研究内容。
+
+- 支持明暗主题切换（localStorage 记忆）
