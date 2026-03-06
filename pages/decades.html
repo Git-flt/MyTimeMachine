@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTimeMachine · 十年专题档案</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <main class="wrap panel" style="margin-top:20px;">
+    <h1>十年专题档案（草案）</h1>
+    <p>用于承接你后续深挖的动漫历史、社会背景、代表作品与时代情绪。</p>
+    <div id="decadeDocs" class="grid stories"></div>
+    <p><a href="../index.html">← 返回首页</a></p>
+  </main>
+  <script src="../js/data.js"></script>
+  <script>
+    const box = document.getElementById('decadeDocs');
+    const docs = window.MTM_SEED.decadeDocs || [];
+    box.innerHTML = docs.map(d => `
+      <article class="card">
+        <h3>${d.decade} · ${d.title}</h3>
+        <p><strong>社会背景：</strong>${d.context}</p>
+        <p><strong>代表作品：</strong>${d.representatives.join('、')}</p>
+        <p><strong>关键词：</strong>${d.keywords.join(' / ')}</p>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>
