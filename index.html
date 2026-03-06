@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTimeMachine · 文化怀旧实验场</title>
+  <meta name="description" content="一个关于漫画、动画、游戏与共同回忆的文化怀旧网站 Demo。" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <h1>MyTimeMachine</h1>
+      <p class="tagline">Paper · Cartoon · Memory · Flashback · Rewind · Kidult · OldSchool · Nostalgia · Happy · GoldenFrame · RetroZap</p>
+      <nav aria-label="主导航">
+        <a href="#zones">内容分区</a>
+        <a href="#timeline">回忆时间轴</a>
+        <a href="#stories">故事档案</a>
+        <a href="#wall">回忆墙</a>
+        <a href="#chat">Flashback Chat</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-label="愿景">
+      <h2>男人至死是少年，也欢迎每一个热爱回忆的人</h2>
+      <p>这里不是“怀旧博物馆”，是“情怀客厅”。你可以发图文、聊童年、补完历史背景，也可以单纯回来坐一会儿。</p>
+      <div class="chips" aria-label="关键词">
+        <span>Paper</span><span>Cartoon</span><span>Memory</span><span>Flashback</span><span>Rewind</span><span>Kidult</span><span>OldSchool</span><span>Nostalgia</span><span>GoldenFrame</span><span>RetroZap</span>
+      </div>
+    </section>
+
+    <section id="zones" class="wrap panel" aria-label="内容分区">
+      <h3>三大内容分区</h3>
+      <div class="grid three">
+        <article>
+          <h4>漫画 Paper Archive</h4>
+          <p>港漫、日漫、国漫，按年代与题材沉淀回忆碎片。</p>
+        </article>
+        <article>
+          <h4>动画 Cartoon Vault</h4>
+          <p>从电视台时代到流媒体时代，按十年切片记录风格演化。</p>
+        </article>
+        <article>
+          <h4>游戏 RetroZap Arena</h4>
+          <p>红白机、街机、PS/Xbox/Nintendo 与 PC 的成长记忆。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline" class="wrap panel" aria-label="回忆时间轴">
+      <h3>Memory Timeline（样板）</h3>
+      <div id="timelineList" class="grid timeline"></div>
+    </section>
+
+    <section id="stories" class="wrap panel" aria-label="故事">
+      <h3>Flashback Stories</h3>
+      <div id="storyList" class="grid stories"></div>
+    </section>
+
+    <section id="wall" class="wrap panel" aria-label="回忆墙">
+      <h3>Memory Wall（社区留言）</h3>
+      <form id="wallForm" class="stack" aria-label="发布回忆">
+        <input id="wallAuthor" type="text" maxlength="20" placeholder="昵称" required />
+        <textarea id="wallText" maxlength="280" placeholder="写下你的一段回忆…" required></textarea>
+        <button type="submit">发布回忆</button>
+      </form>
+      <div id="wallList" class="stack"></div>
+    </section>
+
+    <section id="chat" class="wrap panel" aria-label="聊天">
+      <h3>Flashback Chat（轻量聊天室）</h3>
+      <form id="chatForm" class="chat-input" aria-label="发送聊天消息">
+        <input id="chatName" type="text" maxlength="20" placeholder="昵称" required />
+        <input id="chatMsg" type="text" maxlength="200" placeholder="说点什么…" required />
+        <button type="submit">发送</button>
+      </form>
+      <ul id="chatList" class="chat-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>MyTimeMachine Demo v1 · Nostalgia for everyone.</p>
+      <p class="links">
+        <a href="#">分享到 X</a>
+        <a href="#">分享到 Reddit</a>
+        <a href="#">分享到微信</a>
+        <a href="#">分享到头条</a>
+        <a href="#">LinkedIn</a>
+        <a href="/feed.xml">RSS 订阅</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

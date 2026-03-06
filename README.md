@@ -1,0 +1,37 @@
+# MyTimeMachine · Demo v1
+
+一个“文化怀旧”方向的网站样板，主打漫画 / 动画 / 游戏 + 社区回忆互动。
+
+## 架构（先搭架子）
+
+- `index.html`：页面骨架（Hero、分区、时间轴、故事、回忆墙、聊天室）
+- `css/style.css`：复古纸感视觉系统 + 响应式布局
+- `js/data.js`：Demo 种子数据（时间轴/故事/初始帖子）
+- `js/app.js`：交互逻辑（渲染、发帖、聊天、localStorage）
+
+### 模块分层
+
+1. **内容层（Content）**
+   - timeline / stories / zones 文案与素材
+2. **互动层（Interaction）**
+   - Memory Wall（社区留言）
+   - Flashback Chat（轻量实时感，当前为本地持久）
+3. **体验层（UX/UI）**
+   - Paper + Cartoon 的情绪风格
+   - 移动端优先、低动效兼容（prefers-reduced-motion）
+
+## 运行 Demo
+
+```bash
+cd /opt/project/MyTimeMachine
+python3 -m http.server 8090
+```
+
+打开：`http://localhost:8090`
+
+## 下一步建议
+
+- 接入真实后端（用户、帖子、聊天室）
+- 增加“按十年发展史”专题（你后续深挖动漫史可直接落地）
+- 增加图片上传与内容审核
+- 增加 RSS/订阅真实产出
