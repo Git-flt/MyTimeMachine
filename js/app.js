@@ -1,5 +1,8 @@
 const KEY_WALL = 'mtm_wall_v1';
 const KEY_CHAT = 'mtm_chat_v1';
+const KEY_LAST_POST = 'mtm_last_post_at';
+const KEY_LAST_CHAT = 'mtm_last_chat_at';
+const RATE_LIMIT_MS = 8000;
 
 function fmt(ts) {
   return new Date(ts).toLocaleString('zh-CN', { hour12: false });
@@ -86,9 +89,11 @@ function bindWall() {
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const author = authorInput.value.trim();
-    const text = textInput.value.trim();
+    const author = safeText(authorInput.value);
+    const text = safeText(textInput.value);
     if (!author || !text) return;
+    const gate = canPost(KEY_LAST_POST);
+    if (!gate.ok) { alert(`发帖太快了，请 ${gate.wait}s 后再试`); return; }
     list.push({ author, text, at: Date.now() });
     save(KEY_WALL, list);
     renderWall(list);
@@ -105,9 +110,11 @@ function bindChat() {
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const name = nameInput.value.trim();
-    const msg = msgInput.value.trim();
+    const name = safeText(nameInput.value);
+    const msg = safeText(msgInput.value);
     if (!name || !msg) return;
+    const gate = canPost(KEY_LAST_CHAT);
+    if (!gate.ok) { alert(`发言太快了，请 ${gate.wait}s 后再试`); return; }
     list.push({ name, msg, at: Date.now() });
     save(KEY_CHAT, list);
     renderChat(list);
@@ -152,4 +159,19 @@ function bindShareLinks() {
   if (reddit) reddit.href = `https://www.reddit.com/submit?url=${url}&title=${title}`;
   if (wx) wx.href = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
   if (linkedin) linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+}
+
+
+function canPost(key) {
+  const now = Date.now();
+  const last = Number(localStorage.getItem(key) || 0);
+  if (now - last < RATE_LIMIT_MS) {
+    return { ok: false, wait: Math.ceil((RATE_LIMIT_MS - (now - last)) / 1000) };
+  }
+  localStorage.setItem(key, String(now));
+  return { ok: true, wait: 0 };
+}
+
+function safeText(input) {
+  return input.replace(/[<>]/g, '').trim();
 }
