@@ -21,3 +21,6 @@ python3 -m http.server 8090
 - 互动数据仍在 localStorage，未接入真实后端
 - 缺少账号体系与审核后台
 - 缺少自动化 UI 测试（当前为 smoke）
+
+
+快速启动：`./scripts/run-demo.sh 8090`

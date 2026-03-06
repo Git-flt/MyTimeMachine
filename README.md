@@ -54,3 +54,6 @@ python3 -m http.server 8090
 `decadeDocs` 已支持字段：`decade/title/context/social/media/representatives/keywords`，方便后续补全你的深度研究内容。
 
 - 支持明暗主题切换（localStorage 记忆）
+
+
+快速启动：`./scripts/run-demo.sh 8090`
