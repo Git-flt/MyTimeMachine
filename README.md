@@ -47,3 +47,8 @@ python3 -m http.server 8090
 - 回忆墙与聊天加入 8 秒基础限频（前端本地）
 - 输入做基础净化（移除 `<` `>`）
 - 说明：当前仅 Demo 级防护，正式版需服务端鉴权与审计
+
+
+## 十年专题数据结构（v2）
+
+`decadeDocs` 已支持字段：`decade/title/context/social/media/representatives/keywords`，方便后续补全你的深度研究内容。

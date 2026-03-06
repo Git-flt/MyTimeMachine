@@ -20,7 +20,9 @@
     box.innerHTML = docs.map(d => `
       <article class="card">
         <h3>${d.decade} · ${d.title}</h3>
-        <p><strong>社会背景：</strong>${d.context}</p>
+        <p><strong>时代背景：</strong>${d.context}</p>
+        <p><strong>社会语境：</strong>${d.social || "待补充"}</p>
+        <p><strong>媒介形态：</strong>${d.media || "待补充"}</p>
         <p><strong>代表作品：</strong>${d.representatives.join('、')}</p>
         <p><strong>关键词：</strong>${d.keywords.join(' / ')}</p>
       </article>

@@ -18,11 +18,11 @@ window.MTM_SEED = {
     { title: '游戏机厅到云游戏：回忆不只在硬件里', summary: '技术变了，但“和谁一起玩”的记忆仍是核心。' }
   ],
   decadeDocs: [
-    { decade: "1980s", title: "媒介启蒙", context: "电视台与录像带塑造共同记忆入口。", representatives: ["龙珠", "圣斗士星矢"], keywords: ["热血", "启蒙", "电视黄金时段"] },
-    { decade: "1990s", title: "黄金叙事", context: "叙事复杂度提升，角色成长与世界观并重。", representatives: ["灌篮高手", "新世纪福音战士"], keywords: ["青春", "成长", "身份认同"] },
-    { decade: "2000s", title: "数字化扩散", context: "网络论坛与字幕文化形成新传播路径。", representatives: ["火影忍者", "海贼王"], keywords: ["社区", "连载", "二次创作"] },
-    { decade: "2010s", title: "平台重构", context: "流媒体重塑内容分发，全球讨论同步化。", representatives: ["进击的巨人", "鬼灭之刃"], keywords: ["破圈", "流媒体", "全球化"] },
-    { decade: "2020s", title: "算法与回潮", context: "短视频传播与复古审美并存，代际叙事融合。", representatives: ["间谍过家家", "葬送的芙莉莲"], keywords: ["回潮", "碎片化", "共情"] }
+    { decade: "1980s", title: "媒介启蒙", context: "电视台与录像带塑造共同记忆入口。", social: "城市家庭娱乐方式变化，合家观看成为常态。", media: "电视台、录像带", representatives: ["龙珠", "圣斗士星矢"], keywords: ["热血", "启蒙", "电视黄金时段"] },
+    { decade: "1990s", title: "黄金叙事", context: "叙事复杂度提升，角色成长与世界观并重。", social: "青少年文化与流行消费深度绑定。", media: "电视、漫画单行本", representatives: ["灌篮高手", "新世纪福音战士"], keywords: ["青春", "成长", "身份认同"] },
+    { decade: "2000s", title: "数字化扩散", context: "网络论坛与字幕文化形成新传播路径。", social: "网络社群崛起，粉丝生产内容爆发。", media: "论坛、BT、早期视频站", representatives: ["火影忍者", "海贼王"], keywords: ["社区", "连载", "二次创作"] },
+    { decade: "2010s", title: "平台重构", context: "流媒体重塑内容分发，全球讨论同步化。", social: "社交媒体将讨论推向大众舆论场。", media: "流媒体、短视频、社交平台", representatives: ["进击的巨人", "鬼灭之刃"], keywords: ["破圈", "流媒体", "全球化"] },
+    { decade: "2020s", title: "算法与回潮", context: "短视频传播与复古审美并存，代际叙事融合。", social: "平台算法主导注意力，怀旧成为跨代沟通工具。", media: "短视频、社区平台、流媒体", representatives: ["间谍过家家", "葬送的芙莉莲"], keywords: ["回潮", "碎片化", "共情"] }
   ],
 
   wall: [
