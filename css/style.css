@@ -83,3 +83,13 @@ button { background: var(--accent); color: #fff; border: 0; cursor: pointer; fon
 .decade-btn { background:#fff; color:var(--accent-2); border:1px solid var(--line); }
 .decade-btn.active { background: var(--accent-2); color:#fff; }
 .decade-panel h4 { margin: 4px 0 6px; }
+
+
+.gallery-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.gallery-item { margin:0; border:1px solid var(--line); border-radius:10px; padding:10px; background:#fffdf6; }
+.poster {
+  height:120px; border-radius:8px; border:1px dashed var(--line);
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+  background: radial-gradient(circle at 20% 20%, #ffe9b5, #f4c877 70%);
+}
+.gallery-item figcaption { margin-top:8px; font-size:.9rem; color:var(--muted); }
