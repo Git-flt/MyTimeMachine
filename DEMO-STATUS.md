@@ -1,0 +1,23 @@
+# MyTimeMachine Demo 状态（持续更新）
+
+## 当前可演示能力
+- 首页复古纸感 + 关键词 + 分区导航
+- 回忆时间轴（卡片）
+- Flashback Stories（样例故事）
+- Memory Wall（本地持久）
+- Flashback Chat（本地持久）
+- 十年专题页（含时代背景/社会语境/媒介形态/代表作品/关键词）
+- 专题关键词筛选
+- 基础分享入口（X/Reddit/微信二维码/头条/LinkedIn/RSS）
+- Demo级防刷（8秒限频）+ 基础输入净化
+
+## 运行方式
+```bash
+python3 -m http.server 8090
+```
+访问：`http://localhost:8090`
+
+## 已知限制（下一阶段）
+- 互动数据仍在 localStorage，未接入真实后端
+- 缺少账号体系与审核后台
+- 缺少自动化 UI 测试（当前为 smoke）
