@@ -33,11 +33,12 @@ python3 -m http.server 8090
 
 ```bash
 # 一键验证（推荐）
-./scripts/verify.sh 8090
+./scripts/verify.sh 8090 8091
 
 # 或分步执行
 ./scripts/smoke.sh
 ./scripts/ui-smoke.sh 8090
+./scripts/contract-smoke.sh 8091
 ```
 
 
@@ -88,3 +89,10 @@ python3 -m http.server 8090
   - 默认：`local`（localStorage）
   - 可切换：`window.MTM_DATA_SOURCE = "mock-api"`（内存 mock）
 
+
+## Mock API 运行
+
+```bash
+./scripts/run-mock-api.sh 8091
+# 打开 http://127.0.0.1:8091/index.html?source=mock-api-http
+```

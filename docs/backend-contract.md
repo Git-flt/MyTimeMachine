@@ -96,6 +96,8 @@ Rate Limit
 - over limit: `429` + `RATE_LIMITED`
 
 ## Frontend Data Source Switch
-- `window.MTM_DATA_SOURCE = 'local' | 'mock-api'`
+- `window.MTM_DATA_SOURCE = 'local' | 'mock-api' | 'mock-api-http'`
 - default: `local`
 - mock-api mode follows this contract in-memory for integration tests.
+
+- `mock-api-http` mode consumes `/api/wall` and `/api/chat` from an HTTP server.

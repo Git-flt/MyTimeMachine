@@ -66,6 +66,61 @@
     }
   };
 
-  const source = window.MTM_DATA_SOURCE || 'local';
-  window.MTM_REPO = source === 'mock-api' ? mockApiRepo : localRepo;
+  async function readJson(resp) {
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const msg = data?.error?.message || 'request failed';
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  const mockApiHttpRepo = {
+    async getWall() {
+      const data = await readJson(await fetch('/api/wall'));
+      return data.items || [];
+    },
+    async addWall(item) {
+      const data = await readJson(await fetch('/api/wall', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item)
+      }));
+      return data.item;
+    },
+    async getChat() {
+      const data = await readJson(await fetch('/api/chat'));
+      return data.items || [];
+    },
+    async addChat(item) {
+      const data = await readJson(await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item)
+      }));
+      return data.item;
+    }
+  };
+
+  function detectSource() {
+    if (window.MTM_DATA_SOURCE) return window.MTM_DATA_SOURCE;
+    try {
+      const q = new URLSearchParams(window.location.search).get('source');
+      if (q) return q;
+    } catch (_) {}
+    try {
+      const s = localStorage.getItem('mtm_data_source');
+      if (s) return s;
+    } catch (_) {}
+    return 'local';
+  }
+
+  const source = detectSource();
+  if (source === 'mock-api-http') {
+    window.MTM_REPO = mockApiHttpRepo;
+  } else if (source === 'mock-api') {
+    window.MTM_REPO = mockApiRepo;
+  } else {
+    window.MTM_REPO = localRepo;
+  }
 })();

@@ -39,3 +39,6 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 
 - Wall/Chat 后端最小接口草案已落地：`docs/backend-contract.md`
 - 前端数据层已抽象为可切换数据源（local / mock-api）
+
+- Mock API HTTP 服务已新增：`/api/wall`、`/api/chat`（内存实现）
+- 新增契约级 UI smoke：发帖后列表更新
