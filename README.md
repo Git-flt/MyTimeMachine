@@ -146,3 +146,14 @@ MTM_STORE_BACKUP_COUNT=3 \
 # 参数：port mode storeFile backupCount
 ./scripts/doctor.sh 18091 file ./data/mock-api-store.json 3
 ```
+
+
+## 一键开发启动
+
+```bash
+# 启动：webPort apiPort mode storeFile backupCount
+./scripts/start-dev.sh 8095 18095 file ./data/mock-api-store.json 3
+
+# 停止
+./scripts/stop-dev.sh
+```

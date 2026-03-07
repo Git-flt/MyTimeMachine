@@ -53,3 +53,4 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 - backupCount 已支持环境变量配置：`MTM_STORE_BACKUP_COUNT`
 - run-mock-api.sh 已参数化并增加参数合法性校验
 - 新增一键环境体检：`scripts/doctor.sh`（端口/依赖/权限/可写性）
+- 已支持一键开发启动/停止：`scripts/start-dev.sh` / `scripts/stop-dev.sh`
