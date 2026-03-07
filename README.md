@@ -162,3 +162,8 @@ MTM_STORE_BACKUP_COUNT=3 \
 # 查看状态（PID/端口/日志尾）
 ./scripts/status-dev.sh 8095 18095
 ```
+
+```bash
+# 重启（stop + start + status）
+./scripts/restart-dev.sh 8095 18095 file ./data/mock-api-store.json 3
+```
