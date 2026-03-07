@@ -47,3 +47,4 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 - mock-api 已支持 file-store 持久化模式（JSON 文件）
 - 新增重启后数据保留验证：`scripts/persistence-smoke.sh`
 - file-store 已加入并发写保护（写队列）
+- file-store 已启用原子写（tmp + rename）

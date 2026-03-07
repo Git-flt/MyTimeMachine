@@ -45,7 +45,9 @@ export function createFileStore({ filePath, seed = {} }) {
   }
 
   function writeState(state) {
-    fs.writeFileSync(fullPath, JSON.stringify(state, null, 2), 'utf8');
+    const tmpPath = `${fullPath}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(state, null, 2), 'utf8');
+    fs.renameSync(tmpPath, fullPath);
   }
 
   let writeQueue = Promise.resolve();
