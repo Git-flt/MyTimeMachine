@@ -138,3 +138,11 @@ MTM_STORE_BACKUP_COUNT=3 \
 ./scripts/run-mock-api.sh 18091 memory ./data/mock-api-store.json 3
 ./scripts/run-mock-api.sh 18091 file ./data/mock-api-store.json 5
 ```
+
+
+## 环境体检（doctor）
+
+```bash
+# 参数：port mode storeFile backupCount
+./scripts/doctor.sh 18091 file ./data/mock-api-store.json 3
+```
