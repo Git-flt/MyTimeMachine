@@ -36,3 +36,6 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 
 
 - 品牌文案已统一为“人生宫殿”叙事（首页与专题页一致）
+
+- Wall/Chat 后端最小接口草案已落地：`docs/backend-contract.md`
+- 前端数据层已抽象为可切换数据源（local / mock-api）

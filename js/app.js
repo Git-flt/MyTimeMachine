@@ -1,24 +1,9 @@
-const KEY_WALL = 'mtm_wall_v1';
-const KEY_CHAT = 'mtm_chat_v1';
 const KEY_LAST_POST = 'mtm_last_post_at';
 const KEY_LAST_CHAT = 'mtm_last_chat_at';
 const RATE_LIMIT_MS = 8000;
 
 function fmt(ts) {
   return new Date(ts).toLocaleString('zh-CN', { hour12: false });
-}
-
-function load(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (_) {
-    return fallback;
-  }
-}
-
-function save(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
 }
 
 function el(html) {
@@ -80,58 +65,69 @@ function renderChat(list) {
   });
 }
 
-function bindWall() {
+async function bindWall() {
   const form = document.getElementById('wallForm');
   const authorInput = document.getElementById('wallAuthor');
   const textInput = document.getElementById('wallText');
-  let list = load(KEY_WALL, window.MTM_SEED.wall);
+  const repo = window.MTM_REPO;
+
+  let list = await repo.getWall();
   renderWall(list);
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const author = safeText(authorInput.value);
     const text = safeText(textInput.value);
     if (!author || !text) return;
     const gate = canPost(KEY_LAST_POST);
-    if (!gate.ok) { alert(`发帖太快了，请 ${gate.wait}s 后再试`); return; }
-    list.push({ author, text, at: Date.now() });
-    save(KEY_WALL, list);
+    if (!gate.ok) {
+      alert(`发帖太快了，请 ${gate.wait}s 后再试`);
+      return;
+    }
+
+    await repo.addWall({ author, text });
+    list = await repo.getWall();
     renderWall(list);
     textInput.value = '';
   });
 }
 
-function bindChat() {
+async function bindChat() {
   const form = document.getElementById('chatForm');
   const nameInput = document.getElementById('chatName');
   const msgInput = document.getElementById('chatMsg');
-  let list = load(KEY_CHAT, window.MTM_SEED.chat);
+  const repo = window.MTM_REPO;
+
+  let list = await repo.getChat();
   renderChat(list);
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = safeText(nameInput.value);
     const msg = safeText(msgInput.value);
     if (!name || !msg) return;
     const gate = canPost(KEY_LAST_CHAT);
-    if (!gate.ok) { alert(`发言太快了，请 ${gate.wait}s 后再试`); return; }
-    list.push({ name, msg, at: Date.now() });
-    save(KEY_CHAT, list);
+    if (!gate.ok) {
+      alert(`发言太快了，请 ${gate.wait}s 后再试`);
+      return;
+    }
+
+    await repo.addChat({ name, msg });
+    list = await repo.getChat();
     renderChat(list);
     msgInput.value = '';
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   renderTimeline();
   renderStories();
-  bindWall();
-  bindChat();
+  await bindWall();
+  await bindChat();
   bindDecades();
   bindShareLinks();
   bindTheme();
 });
-
 
 function bindDecades() {
   const panel = document.getElementById('decadePanel');
@@ -162,7 +158,6 @@ function bindShareLinks() {
   if (linkedin) linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
 }
 
-
 function canPost(key) {
   const now = Date.now();
   const last = Number(localStorage.getItem(key) || 0);
@@ -176,7 +171,6 @@ function canPost(key) {
 function safeText(input) {
   return input.replace(/[<>]/g, '').trim();
 }
-
 
 function bindTheme() {
   const btn = document.getElementById('themeToggle');

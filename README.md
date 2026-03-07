@@ -80,3 +80,11 @@ python3 -m http.server 8090
 
 
 - 品牌文案已统一为“人生宫殿”叙事（首页与专题页一致）
+
+## 后端最小接口草案
+
+- 见：`docs/backend-contract.md`（Wall/Chat 的 GET/POST、校验、限频、错误码）
+- 前端已引入数据源抽象：`js/repository.js`
+  - 默认：`local`（localStorage）
+  - 可切换：`window.MTM_DATA_SOURCE = "mock-api"`（内存 mock）
+
