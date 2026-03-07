@@ -32,10 +32,11 @@ python3 -m http.server 8090
 ## 验证
 
 ```bash
-# 基础文件 smoke
-./scripts/smoke.sh
+# 一键验证（推荐）
+./scripts/verify.sh 8090
 
-# 最小 UI 自动化（首页加载、主题切换、年代筛选）
+# 或分步执行
+./scripts/smoke.sh
 ./scripts/ui-smoke.sh 8090
 ```
 

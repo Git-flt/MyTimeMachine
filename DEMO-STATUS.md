@@ -27,6 +27,7 @@ python3 -m http.server 8090
 快速启动：`./scripts/run-demo.sh 8090`
 
 UI 自动化：`./scripts/ui-smoke.sh 8090`
+一键验证：`./scripts/verify.sh 8090`
 
 
 ## v3 in progress
