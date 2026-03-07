@@ -108,3 +108,4 @@ python3 -m http.server 8090
 ```bash
 MTM_STORE_MODE=file MTM_STORE_FILE=./data/mock-api-store.json ./scripts/run-mock-api.sh 18091
 ```
+- file-store 已加入最小写队列，降低并发写 JSON 的覆盖风险。

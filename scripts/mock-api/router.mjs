@@ -12,13 +12,13 @@ export function createApiRouter({ service }) {
 
     if (url.pathname === '/api/wall' && req.method === 'POST') {
       const payload = await readBody(req);
-      const item = service.addWall({ ...payload, clientKey });
+      const item = await service.addWall({ ...payload, clientKey });
       return { status: 201, body: { item } };
     }
 
     if (url.pathname === '/api/chat' && req.method === 'POST') {
       const payload = await readBody(req);
-      const item = service.addChat({ ...payload, clientKey });
+      const item = await service.addChat({ ...payload, clientKey });
       return { status: 201, body: { item } };
     }
 

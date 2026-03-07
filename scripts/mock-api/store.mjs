@@ -48,24 +48,36 @@ export function createFileStore({ filePath, seed = {} }) {
     fs.writeFileSync(fullPath, JSON.stringify(state, null, 2), 'utf8');
   }
 
+  let writeQueue = Promise.resolve();
+
+  function enqueueWrite(mutator) {
+    writeQueue = writeQueue.then(() => {
+      const state = readState();
+      const result = mutator(state);
+      writeState(state);
+      return result;
+    });
+    return writeQueue;
+  }
+
   return {
     listWall() {
       return clone(readState().wall);
     },
     addWall(item) {
-      const state = readState();
-      state.wall.push(item);
-      writeState(state);
-      return item;
+      return enqueueWrite(state => {
+        state.wall.push(item);
+        return item;
+      });
     },
     listChat() {
       return clone(readState().chat);
     },
     addChat(item) {
-      const state = readState();
-      state.chat.push(item);
-      writeState(state);
-      return item;
+      return enqueueWrite(state => {
+        state.chat.push(item);
+        return item;
+      });
     }
   };
 }

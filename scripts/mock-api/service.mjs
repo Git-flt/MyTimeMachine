@@ -14,7 +14,7 @@ export function createApiService({ store, limiter }) {
     listWall() {
       return store.listWall();
     },
-    addWall({ author, text, clientKey }) {
+    async addWall({ author, text, clientKey }) {
       const gate = limiter.check(`${clientKey}:wall`);
       if (!gate.ok) {
         const err = new Error('发帖太快了，请稍后再试');
@@ -29,12 +29,12 @@ export function createApiService({ store, limiter }) {
       if (!safeAuthor || safeAuthor.length > 20) validationError();
       if (!safeText || safeText.length > 280) validationError();
 
-      return store.addWall({ author: safeAuthor, text: safeText, at: Date.now() });
+      return await store.addWall({ author: safeAuthor, text: safeText, at: Date.now() });
     },
     listChat() {
       return store.listChat();
     },
-    addChat({ name, msg, clientKey }) {
+    async addChat({ name, msg, clientKey }) {
       const gate = limiter.check(`${clientKey}:chat`);
       if (!gate.ok) {
         const err = new Error('发言太快了，请稍后再试');
@@ -49,7 +49,7 @@ export function createApiService({ store, limiter }) {
       if (!safeName || safeName.length > 20) validationError();
       if (!safeMsg || safeMsg.length > 200) validationError();
 
-      return store.addChat({ name: safeName, msg: safeMsg, at: Date.now() });
+      return await store.addChat({ name: safeName, msg: safeMsg, at: Date.now() });
     }
   };
 }
