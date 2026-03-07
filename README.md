@@ -98,3 +98,5 @@ python3 -m http.server 8090
 ```
 
 - 合约测试现覆盖：wall/chat 发帖显示 + 429 限频返回。
+
+- Mock API 服务已按 `router -> service -> store` 分层，便于后续接真实 DB。
