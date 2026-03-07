@@ -42,3 +42,4 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 
 - Mock API HTTP 服务已新增：`/api/wall`、`/api/chat`（内存实现）
 - 新增契约级 UI smoke：发帖后列表更新
+- 429 限频契约测试已补齐（wall/chat）

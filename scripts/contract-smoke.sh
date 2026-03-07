@@ -15,3 +15,5 @@ for _ in {1..40}; do
 done
 
 BASE_URL="${BASE_URL}" npx -y -p @playwright/test playwright test tests/ui-contract.spec.js --workers=1 --reporter=line
+sleep 8
+BASE_URL="${BASE_URL}" npx -y -p @playwright/test playwright test tests/api-rate-limit.spec.js --workers=1 --reporter=line

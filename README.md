@@ -96,3 +96,5 @@ python3 -m http.server 8090
 ./scripts/run-mock-api.sh 8091
 # 打开 http://127.0.0.1:8091/index.html?source=mock-api-http
 ```
+
+- 合约测试现覆盖：wall/chat 发帖显示 + 429 限频返回。
