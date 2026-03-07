@@ -23,3 +23,6 @@
 
 ## Branch
 - `feat/demo-v1-nostalgia`
+
+
+- 品牌文案已统一为“人生宫殿”叙事（首页与专题页一致）

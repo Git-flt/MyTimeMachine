@@ -29,3 +29,6 @@ python3 -m http.server 8090
 ## v3 in progress
 - Longform research template enabled on decade page
 - Deep-dive schema (`deepDives`) added for future research ingestion
+
+
+- 品牌文案已统一为“人生宫殿”叙事（首页与专题页一致）
