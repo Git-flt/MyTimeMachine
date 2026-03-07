@@ -129,3 +129,12 @@ MTM_STORE_BACKUP_COUNT=3 \
 - dev：1~2
 - staging：3
 - prod：5（视磁盘和写入频率调整）
+
+
+### run-mock-api 参数化启动
+
+```bash
+# 参数：port mode storeFile backupCount
+./scripts/run-mock-api.sh 18091 memory ./data/mock-api-store.json 3
+./scripts/run-mock-api.sh 18091 file ./data/mock-api-store.json 5
+```
