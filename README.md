@@ -112,3 +112,20 @@ MTM_STORE_MODE=file MTM_STORE_FILE=./data/mock-api-store.json ./scripts/run-mock
 - file-store 写入已升级为“tmp 文件 + rename”原子替换，降低异常中断损坏风险。
 - 新增故障注入恢复 smoke：`scripts/persistence-fault-smoke.sh`（验证 tmp 残留不破坏主数据读取）。
 - file-store 已支持备份轮转（默认保留最近 3 份 `.bak.N`）。
+
+
+### file-store 备份份数配置
+
+通过环境变量控制：
+
+```bash
+MTM_STORE_MODE=file \
+MTM_STORE_FILE=./data/mock-api-store.json \
+MTM_STORE_BACKUP_COUNT=3 \
+./scripts/run-mock-api.sh 18091
+```
+
+建议值：
+- dev：1~2
+- staging：3
+- prod：5（视磁盘和写入频率调整）

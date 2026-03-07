@@ -50,3 +50,4 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 - file-store 已启用原子写（tmp + rename）
 - 已新增故障注入恢复验证（tmp 残留场景）
 - file-store 已支持备份轮转（3 份）并通过 smoke
+- backupCount 已支持环境变量配置：`MTM_STORE_BACKUP_COUNT`

@@ -12,9 +12,10 @@ const PORT = Number(process.env.PORT || process.argv[2] || 8091);
 
 const STORE_MODE = process.env.MTM_STORE_MODE || 'memory';
 const STORE_FILE = process.env.MTM_STORE_FILE || './data/mock-api-store.json';
+const STORE_BACKUP_COUNT = Number(process.env.MTM_STORE_BACKUP_COUNT || 3);
 
 const store = STORE_MODE === 'file'
-  ? createFileStore({ filePath: STORE_FILE })
+  ? createFileStore({ filePath: STORE_FILE, backupCount: STORE_BACKUP_COUNT })
   : createMemoryStore();
 const limiter = createRateLimiter({ windowMs: 8000 });
 const service = createApiService({ store, limiter });
@@ -89,5 +90,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`[mock-api-server] http://127.0.0.1:${PORT} mode=${STORE_MODE}`);
+  console.log(`[mock-api-server] http://127.0.0.1:${PORT} mode=${STORE_MODE} backupCount=${STORE_BACKUP_COUNT}`);
 });
