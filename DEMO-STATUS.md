@@ -10,6 +10,7 @@
 - 专题关键词筛选
 - 基础分享入口（X/Reddit/微信二维码/头条/LinkedIn/RSS）
 - Demo级防刷（8秒限频）+ 基础输入净化
+- 最小 UI 自动化 smoke（Playwright）：首页加载 / 主题切换 / 年代筛选
 
 ## 运行方式
 ```bash
@@ -24,6 +25,8 @@ python3 -m http.server 8090
 
 
 快速启动：`./scripts/run-demo.sh 8090`
+
+UI 自动化：`./scripts/ui-smoke.sh 8090`
 
 
 ## v3 in progress

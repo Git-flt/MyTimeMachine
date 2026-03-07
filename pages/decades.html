@@ -28,54 +28,47 @@
   <script>
     const box = document.getElementById('decadeDocs');
     const docs = window.MTM_SEED.decadeDocs || [];
-    const filter = document.getElementById("topicFilter");
+    const filter = document.getElementById('topicFilter');
+    const deepBox = document.getElementById('deepDiveList');
+    const deepDives = window.MTM_SEED.deepDives || [];
 
-    function render(list){
+    function renderDocs(list) {
       box.innerHTML = list.map(d => `
       <article class="card">
         <h3>${d.decade} · ${d.title}</h3>
         <p><strong>时代背景：</strong>${d.context}</p>
-        <p><strong>社会语境：</strong>${d.social || "待补充"}</p>
-        <p><strong>媒介形态：</strong>${d.media || "待补充"}</p>
+        <p><strong>社会语境：</strong>${d.social || '待补充'}</p>
+        <p><strong>媒介形态：</strong>${d.media || '待补充'}</p>
         <p><strong>代表作品：</strong>${d.representatives.join('、')}</p>
         <p><strong>关键词：</strong>${d.keywords.join(' / ')}</p>
       </article>
     `).join('');
     }
 
-    filter.addEventListener("change", () => {
-      const k = filter.value;
-      if (!k) return render(docs);
-
-    const deepBox = document.getElementById("deepDiveList");
-    const deepDives = window.MTM_SEED.deepDives || [];
-    deepBox.innerHTML = deepDives.map(d => `
+    function renderDeepDives() {
+      deepBox.innerHTML = deepDives.map(d => `
       <article class="card">
         <h3>${d.title}</h3>
         <p><strong>年代：</strong>${d.decade}</p>
         <p><strong>社会背景：</strong>${d.context}</p>
-        <p><strong>代表作品：</strong>${d.representatives.join("、")}</p>
-        <p><strong>影响链路：</strong>${d.impactChain.join(" → ")}</p>
-        <p><strong>结论要点：</strong>${d.takeaways.join("；")}</p>
+        <p><strong>代表作品：</strong>${d.representatives.join('、')}</p>
+        <p><strong>影响链路：</strong>${d.impactChain.join(' → ')}</p>
+        <p><strong>结论要点：</strong>${d.takeaways.join('；')}</p>
       </article>
-    `).join("");
-      render(docs.filter(d => (d.keywords || []).includes(k)));
+    `).join('');
+    }
+
+    filter.addEventListener('change', () => {
+      const k = filter.value;
+      if (!k) {
+        renderDocs(docs);
+        return;
+      }
+      renderDocs(docs.filter(d => (d.keywords || []).includes(k)));
     });
 
-    render(docs);
-
-    const deepBox = document.getElementById("deepDiveList");
-    const deepDives = window.MTM_SEED.deepDives || [];
-    deepBox.innerHTML = deepDives.map(d => `
-      <article class="card">
-        <h3>${d.title}</h3>
-        <p><strong>年代：</strong>${d.decade}</p>
-        <p><strong>社会背景：</strong>${d.context}</p>
-        <p><strong>代表作品：</strong>${d.representatives.join("、")}</p>
-        <p><strong>影响链路：</strong>${d.impactChain.join(" → ")}</p>
-        <p><strong>结论要点：</strong>${d.takeaways.join("；")}</p>
-      </article>
-    `).join("");
+    renderDocs(docs);
+    renderDeepDives();
   </script>
 </body>
 </html>

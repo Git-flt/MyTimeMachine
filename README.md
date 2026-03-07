@@ -29,6 +29,17 @@ python3 -m http.server 8090
 
 打开：`http://localhost:8090`
 
+## 验证
+
+```bash
+# 基础文件 smoke
+./scripts/smoke.sh
+
+# 最小 UI 自动化（首页加载、主题切换、年代筛选）
+./scripts/ui-smoke.sh 8090
+```
+
+
 ## 下一步建议
 
 - 接入真实后端（用户、帖子、聊天室）
