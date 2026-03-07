@@ -48,3 +48,4 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 - 新增重启后数据保留验证：`scripts/persistence-smoke.sh`
 - file-store 已加入并发写保护（写队列）
 - file-store 已启用原子写（tmp + rename）
+- 已新增故障注入恢复验证（tmp 残留场景）
