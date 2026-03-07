@@ -1,3 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+function clone(v) {
+  return JSON.parse(JSON.stringify(v));
+}
+
 export function createMemoryStore(seed = {}) {
   const state = {
     wall: Array.isArray(seed.wall) ? [...seed.wall] : [],
@@ -9,5 +16,56 @@ export function createMemoryStore(seed = {}) {
     addWall(item) { state.wall.push(item); return item; },
     listChat() { return [...state.chat]; },
     addChat(item) { state.chat.push(item); return item; }
+  };
+}
+
+export function createFileStore({ filePath, seed = {} }) {
+  const fullPath = path.resolve(filePath);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+
+  if (!fs.existsSync(fullPath)) {
+    const init = {
+      wall: Array.isArray(seed.wall) ? seed.wall : [],
+      chat: Array.isArray(seed.chat) ? seed.chat : []
+    };
+    fs.writeFileSync(fullPath, JSON.stringify(init, null, 2), 'utf8');
+  }
+
+  function readState() {
+    try {
+      const raw = fs.readFileSync(fullPath, 'utf8');
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        wall: Array.isArray(parsed.wall) ? parsed.wall : [],
+        chat: Array.isArray(parsed.chat) ? parsed.chat : []
+      };
+    } catch {
+      return { wall: [], chat: [] };
+    }
+  }
+
+  function writeState(state) {
+    fs.writeFileSync(fullPath, JSON.stringify(state, null, 2), 'utf8');
+  }
+
+  return {
+    listWall() {
+      return clone(readState().wall);
+    },
+    addWall(item) {
+      const state = readState();
+      state.wall.push(item);
+      writeState(state);
+      return item;
+    },
+    listChat() {
+      return clone(readState().chat);
+    },
+    addChat(item) {
+      const state = readState();
+      state.chat.push(item);
+      writeState(state);
+      return item;
+    }
   };
 }

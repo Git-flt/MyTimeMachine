@@ -33,12 +33,13 @@ python3 -m http.server 8090
 
 ```bash
 # 一键验证（推荐）
-./scripts/verify.sh 8090 8091
+./scripts/verify.sh 8090 18091 18092
 
 # 或分步执行
 ./scripts/smoke.sh
 ./scripts/ui-smoke.sh 8090
-./scripts/contract-smoke.sh 8091
+./scripts/contract-smoke.sh 18091
+./scripts/persistence-smoke.sh 18092
 ```
 
 
@@ -100,3 +101,10 @@ python3 -m http.server 8090
 - 合约测试现覆盖：wall/chat 发帖显示 + 429 限频返回。
 
 - Mock API 服务已按 `router -> service -> store` 分层，便于后续接真实 DB。
+
+
+## Mock API 持久化模式（file-store）
+
+```bash
+MTM_STORE_MODE=file MTM_STORE_FILE=./data/mock-api-store.json ./scripts/run-mock-api.sh 18091
+```

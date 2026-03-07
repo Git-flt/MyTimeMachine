@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { URL } from 'node:url';
-import { createMemoryStore } from './mock-api/store.mjs';
+import { createMemoryStore, createFileStore } from './mock-api/store.mjs';
 import { createRateLimiter } from './mock-api/rate-limit.mjs';
 import { createApiService } from './mock-api/service.mjs';
 import { createApiRouter } from './mock-api/router.mjs';
@@ -10,7 +10,12 @@ import { createApiRouter } from './mock-api/router.mjs';
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || process.argv[2] || 8091);
 
-const store = createMemoryStore();
+const STORE_MODE = process.env.MTM_STORE_MODE || 'memory';
+const STORE_FILE = process.env.MTM_STORE_FILE || './data/mock-api-store.json';
+
+const store = STORE_MODE === 'file'
+  ? createFileStore({ filePath: STORE_FILE })
+  : createMemoryStore();
 const limiter = createRateLimiter({ windowMs: 8000 });
 const service = createApiService({ store, limiter });
 const routeApi = createApiRouter({ service });
@@ -84,5 +89,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`[mock-api-server] http://127.0.0.1:${PORT}`);
+  console.log(`[mock-api-server] http://127.0.0.1:${PORT} mode=${STORE_MODE}`);
 });

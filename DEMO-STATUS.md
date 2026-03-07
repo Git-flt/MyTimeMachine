@@ -44,3 +44,5 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 - 新增契约级 UI smoke：发帖后列表更新
 - 429 限频契约测试已补齐（wall/chat）
 - Mock API 已完成分层重构：`router -> service -> store`
+- mock-api 已支持 file-store 持久化模式（JSON 文件）
+- 新增重启后数据保留验证：`scripts/persistence-smoke.sh`
