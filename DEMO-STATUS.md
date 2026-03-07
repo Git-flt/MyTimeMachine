@@ -54,3 +54,4 @@ UI 自动化：`./scripts/ui-smoke.sh 8090`
 - run-mock-api.sh 已参数化并增加参数合法性校验
 - 新增一键环境体检：`scripts/doctor.sh`（端口/依赖/权限/可写性）
 - 已支持一键开发启动/停止：`scripts/start-dev.sh` / `scripts/stop-dev.sh`
+- 已新增状态查看脚本：`scripts/status-dev.sh`（PID/端口/日志尾）

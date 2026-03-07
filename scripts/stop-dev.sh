@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+WEB_PORT="${1:-8090}"
+API_PORT="${2:-18091}"
+
 kill_if_exists() {
   local f="$1"
   if [ -f "$f" ]; then
@@ -16,5 +19,9 @@ kill_if_exists() {
 
 kill_if_exists ./.pids/mock-api.pid
 kill_if_exists ./.pids/web.pid
+
+# fallback cleanup for child processes / stale listeners
+pkill -f "mock-api-server.mjs ${API_PORT}" 2>/dev/null || true
+pkill -f "http.server ${WEB_PORT}" 2>/dev/null || true
 
 echo "[stop-dev] done"

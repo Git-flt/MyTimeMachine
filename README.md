@@ -157,3 +157,8 @@ MTM_STORE_BACKUP_COUNT=3 \
 # 停止
 ./scripts/stop-dev.sh
 ```
+
+```bash
+# 查看状态（PID/端口/日志尾）
+./scripts/status-dev.sh 8095 18095
+```
