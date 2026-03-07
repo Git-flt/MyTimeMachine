@@ -19,7 +19,7 @@ export function createMemoryStore(seed = {}) {
   };
 }
 
-export function createFileStore({ filePath, seed = {} }) {
+export function createFileStore({ filePath, seed = {}, backupCount = 3 }) {
   const fullPath = path.resolve(filePath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
 
@@ -44,8 +44,25 @@ export function createFileStore({ filePath, seed = {} }) {
     }
   }
 
+
+  function rotateBackups() {
+    for (let i = backupCount; i >= 1; i--) {
+      const src = `${fullPath}.bak.${i}`;
+      const dst = `${fullPath}.bak.${i + 1}`;
+      if (i === backupCount && fs.existsSync(src)) {
+        fs.rmSync(src, { force: true });
+      }
+      if (fs.existsSync(src)) {
+        fs.renameSync(src, dst);
+      }
+    }
+    if (fs.existsSync(fullPath)) {
+      fs.copyFileSync(fullPath, `${fullPath}.bak.1`);
+    }
+  }
   function writeState(state) {
     const tmpPath = `${fullPath}.tmp`;
+    rotateBackups();
     fs.writeFileSync(tmpPath, JSON.stringify(state, null, 2), 'utf8');
     fs.renameSync(tmpPath, fullPath);
   }

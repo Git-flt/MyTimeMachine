@@ -111,3 +111,4 @@ MTM_STORE_MODE=file MTM_STORE_FILE=./data/mock-api-store.json ./scripts/run-mock
 - file-store 已加入最小写队列，降低并发写 JSON 的覆盖风险。
 - file-store 写入已升级为“tmp 文件 + rename”原子替换，降低异常中断损坏风险。
 - 新增故障注入恢复 smoke：`scripts/persistence-fault-smoke.sh`（验证 tmp 残留不破坏主数据读取）。
+- file-store 已支持备份轮转（默认保留最近 3 份 `.bak.N`）。
