@@ -7,7 +7,12 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "bash ./scripts/verify.sh",
+    "verify": "bash ./scripts/verify.sh",
+    "test:smoke": "bash ./scripts/smoke.sh",
+    "test:ui": "bash ./scripts/ui-smoke.sh",
+    "test:contract": "bash ./scripts/contract-smoke.sh",
+    "test:persistence": "bash ./scripts/persistence-smoke.sh"
   },
   "repository": {
     "type": "git",
