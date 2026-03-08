@@ -33,13 +33,18 @@ python3 -m http.server 8090
 
 ```bash
 # 一键验证（推荐）
+npm test
+# 或
+npm run verify
+
+# 仍可直接脚本执行
 ./scripts/verify.sh 8090 18091 18092
 
-# 或分步执行
-./scripts/smoke.sh
-./scripts/ui-smoke.sh 8090
-./scripts/contract-smoke.sh 18091
-./scripts/persistence-smoke.sh 18092
+# 分步执行
+npm run test:smoke
+npm run test:ui
+npm run test:contract
+npm run test:persistence
 ```
 
 
@@ -167,3 +172,19 @@ MTM_STORE_BACKUP_COUNT=3 \
 # 重启（stop + start + status）
 ./scripts/restart-dev.sh 8095 18095 file ./data/mock-api-store.json 3
 ```
+
+
+## 回滚（按 commit）
+
+```bash
+# 1) 查看最近提交
+git log --oneline -n 10
+
+# 2) 安全回滚（推荐，保留历史）
+git revert <commit_hash>
+
+# 3) 紧急回退到指定提交（会改写工作区，慎用）
+git reset --hard <commit_hash>
+```
+
+建议：默认优先 `revert`，除非你明确要重写历史。
