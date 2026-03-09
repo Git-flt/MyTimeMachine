@@ -67,12 +67,31 @@ else
   echo "[verify] checks failed"
 fi
 
+FAILED_STEPS=()
+for i in "${!STEP_NAMES[@]}"; do
+  if [ "${STEP_STATUSES[$i]}" != "ok" ]; then
+    FAILED_STEPS+=("${STEP_NAMES[$i]}")
+  fi
+done
+FAILED_COUNT="${#FAILED_STEPS[@]}"
+TOTAL_COUNT="${#STEP_NAMES[@]}"
+
+if [ "$FAILED_COUNT" -eq 0 ]; then
+  SUMMARY_LINE="[verify:summary] status=${OVERALL} duration=${DURATION_SEC}s steps=${TOTAL_COUNT} failed=0"
+else
+  FAILED_JOINED="$(IFS=','; echo "${FAILED_STEPS[*]}")"
+  SUMMARY_LINE="[verify:summary] status=${OVERALL} duration=${DURATION_SEC}s steps=${TOTAL_COUNT} failed=${FAILED_COUNT} failed_steps=${FAILED_JOINED}"
+fi
+echo "${SUMMARY_LINE}"
+
 {
   echo "{"
   echo "  \"status\": \"${OVERALL}\","
+  echo "  \"summary\": \"${SUMMARY_LINE}\","
   echo "  \"startedAt\": \"$(date -d @${START_EPOCH} -Iseconds)\","
   echo "  \"finishedAt\": \"$(date -d @${END_EPOCH} -Iseconds)\","
   echo "  \"durationSec\": ${DURATION_SEC},"
+  echo "  \"failedCount\": ${FAILED_COUNT},"
   echo "  \"ports\": { \"web\": ${PORT}, \"api\": ${API_PORT}, \"persist\": ${PERSIST_PORT} },"
   echo "  \"artifacts\": {"
   echo "    \"faultStoreFile\": \"${FAULT_STORE_FILE}\","
@@ -80,8 +99,14 @@ fi
   echo "  },"
   echo "  \"steps\": ["
   for i in "${!STEP_NAMES[@]}"; do
-    sep=","; [ "$i" -eq $((${#STEP_NAMES[@]} - 1)) ] && sep=""
+    sep=","; [ "$i" -eq $(( ${#STEP_NAMES[@]} - 1 )) ] && sep=""
     echo "    { \"name\": \"${STEP_NAMES[$i]}\", \"status\": \"${STEP_STATUSES[$i]}\" }${sep}"
+  done
+  echo "  ],"
+  echo "  \"failedSteps\": ["
+  for i in "${!FAILED_STEPS[@]}"; do
+    sep=","; [ "$i" -eq $(( ${#FAILED_STEPS[@]} - 1 )) ] && sep=""
+    echo "    \"${FAILED_STEPS[$i]}\"${sep}"
   done
   echo "  ]"
   echo "}"
