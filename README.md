@@ -199,3 +199,5 @@ git reset --hard <commit_hash>
 - 默认请求同域：`/api/*`
 - 可通过 URL 参数覆盖：`?source=mock-api-http&apiBase=https://api.example.com`
 
+
+- Cloudflare Pages 详细部署：`CLOUDFLARE_PAGES.md`

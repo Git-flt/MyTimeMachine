@@ -42,3 +42,8 @@
 - 触发：PR / Push
 - 执行：`npm ci && npm test`
 - 目标：确保每次提交在发布前通过完整 verify 链路
+
+
+## Cloudflare Pages 详细手册
+
+- 见：`CLOUDFLARE_PAGES.md`（完整控制台步骤 + 最佳实践 + 回滚清单）
