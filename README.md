@@ -188,3 +188,14 @@ git reset --hard <commit_hash>
 ```
 
 建议：默认优先 `revert`，除非你明确要重写历史。
+
+
+## 部署
+
+- 见：`DEPLOYMENT.md`（Cloudflare Pages / GitHub Pages / CI）
+
+### API 地址切换（前端）
+
+- 默认请求同域：`/api/*`
+- 可通过 URL 参数覆盖：`?source=mock-api-http&apiBase=https://api.example.com`
+

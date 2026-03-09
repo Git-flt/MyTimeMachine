@@ -75,13 +75,19 @@
     return data;
   }
 
+  const API_BASE = (window.MTM_API_BASE || '').replace(/\/$/, '');
+  function apiUrl(path) {
+    if (!API_BASE) return path;
+    return `${API_BASE}${path}`;
+  }
+
   const mockApiHttpRepo = {
     async getWall() {
-      const data = await readJson(await fetch('/api/wall'));
+      const data = await readJson(await fetch(apiUrl('/api/wall')));
       return data.items || [];
     },
     async addWall(item) {
-      const data = await readJson(await fetch('/api/wall', {
+      const data = await readJson(await fetch(apiUrl('/api/wall'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item)
@@ -89,11 +95,11 @@
       return data.item;
     },
     async getChat() {
-      const data = await readJson(await fetch('/api/chat'));
+      const data = await readJson(await fetch(apiUrl('/api/chat')));
       return data.items || [];
     },
     async addChat(item) {
-      const data = await readJson(await fetch('/api/chat', {
+      const data = await readJson(await fetch(apiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item)
