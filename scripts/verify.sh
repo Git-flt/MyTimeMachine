@@ -78,11 +78,15 @@ TOTAL_COUNT="${#STEP_NAMES[@]}"
 
 if [ "$FAILED_COUNT" -eq 0 ]; then
   SUMMARY_LINE="[verify:summary] status=${OVERALL} duration=${DURATION_SEC}s steps=${TOTAL_COUNT} failed=0"
+  BRIEF_LINE="[verify:brief] PASS ${DURATION_SEC}s failed=0 first_failed=-"
 else
   FAILED_JOINED="$(IFS=','; echo "${FAILED_STEPS[*]}")"
+  FIRST_FAILED="${FAILED_STEPS[0]}"
   SUMMARY_LINE="[verify:summary] status=${OVERALL} duration=${DURATION_SEC}s steps=${TOTAL_COUNT} failed=${FAILED_COUNT} failed_steps=${FAILED_JOINED}"
+  BRIEF_LINE="[verify:brief] FAIL ${DURATION_SEC}s failed=${FAILED_COUNT} first_failed=${FIRST_FAILED}"
 fi
 echo "${SUMMARY_LINE}"
+echo "${BRIEF_LINE}"
 
 {
   echo "{"
